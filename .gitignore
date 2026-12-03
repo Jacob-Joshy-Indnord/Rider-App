@@ -1,4 +1,5 @@
-# Python bytecode, caches and local SQLite databases (not source).
+# Python bytecode, test caches and local SQLite databases are generated
+# artifacts and must not be committed.
 __pycache__/
 .pytest_cache/
 *.db

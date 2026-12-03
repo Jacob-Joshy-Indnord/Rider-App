@@ -1,17 +1,19 @@
 # -----------------------------------------------------------------------------
-# app/__init__.py — package marker for the Rider App backend service.
+# app/__init__.py - package marker for the Rider App backend service.
 #
-# The Rider App backend is a FastAPI service backed by SQLAlchemy. PostgreSQL
-# is used in deployment (via DATABASE_URL) and SQLite in tests. This package
-# holds the shuttle routes, stops, shuttles and departures data model, the
-# idempotent seed for fixed schedule data, and the read-only HTTP API that
-# serves today's departures to the rider app.
+# The Rider App backend is a FastAPI service that serves the shuttle network
+# (fixed routes with ordered stops, shuttles with fixed seat counts and the
+# daily departure timetable) and the seat booking flow. Data lives in a
+# portable SQL schema that runs on SQLite locally and maps to PostgreSQL in
+# deployment.
 #
 # Modules:
-#   - app.db: engine/session setup, declarative Base and the get_session
-#     dependency.
-#   - app.models: Route, Stop, Shuttle and Departure ORM models.
-#   - app.seed: fixed route/stop/shuttle/timetable data and seed().
-#   - app.main: FastAPI application and GET /api/departures/today.
+#   - app.config: environment settings (RIDER_DB_PATH, SERVICE_TZ, SEED_DAYS).
+#   - app.db: schema DDL, connections and transaction/lock helpers.
+#   - app.seed: idempotent fixed seed data.
+#   - app.repository: read queries.
+#   - app.booking: booking limits and atomic seat allocation.
+#   - app.schemas: API models.
+#   - app.main: the FastAPI app and endpoints.
 # This file defines no functions.
 # -----------------------------------------------------------------------------

@@ -1,14 +1,20 @@
 # Rider-App
+
 ## Backend (FastAPI)
 
 ```
 pip install -r requirements.txt
-pytest
-SERVICE_TZ=Europe/Oslo python -m app.seed            # seed fixed routes + today's timetable (idempotent)
+python -m pytest
+SERVICE_TZ=Europe/Oslo python -m app.seed                  # schema + idempotent fixed seed
 SERVICE_TZ=Europe/Oslo uvicorn app.main:app --host 0.0.0.0 --port 8080
 ```
 
-- `GET /api/departures/today` — all routes with ordered stops and only today's departures
-  (today = current date in `SERVICE_TZ`, default `UTC`). OpenAPI at `/docs`.
-- `DATABASE_URL` selects the database (PostgreSQL in deployment, e.g.
-  `postgresql+psycopg://user:pass@host/db`; defaults to local SQLite).
+Settings: `RIDER_DB_PATH` (SQLite file, default `rider.db`), `SERVICE_TZ` (defines "today",
+default `UTC`), `SEED_DAYS` (days of departures to materialise, default 7).
+
+Endpoints (OpenAPI at `/docs`):
+- `GET /api/v1/departures/today` — routes with ordered stops and only today's departures
+- `GET /routes` — fixed routes with ordered stops
+- `GET /departures?route_id=` — today's departures with `seats_remaining` (404 for unknown route)
+- `GET /catalog` — routes nesting stops and today's departures with `seats_remaining`
+- `POST /api/v1/bookings` — book one seat (`X-Rider-Id` header); Confirmed or Waitlisted
