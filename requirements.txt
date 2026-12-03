@@ -1,0 +1,20 @@
+# -----------------------------------------------------------------------------
+# requirements.txt — Python dependencies for the Rider App backend service.
+#
+# This file lists the runtime and test packages needed to run the FastAPI
+# service and its pytest suite. FastAPI and Pydantic serve the REST API and its
+# OpenAPI contract. Uvicorn is the ASGI server. SQLAlchemy is the ORM for the
+# routes, stops, shuttles and departures model. psycopg is the PostgreSQL
+# driver used in deployment (DATABASE_URL=postgresql+psycopg://...). pytest
+# and httpx back the test client. tzdata provides IANA zones on hosts that
+# lack them, so SERVICE_TZ resolves reliably. This file defines no functions.
+# Install with: pip install -r requirements.txt
+# -----------------------------------------------------------------------------
+fastapi>=0.110
+pydantic>=2.5
+uvicorn>=0.27
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
+tzdata>=2024.1
+pytest>=8.0
+httpx>=0.27

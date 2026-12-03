@@ -1,0 +1,4 @@
+# Python bytecode, caches and local SQLite databases (not source).
+__pycache__/
+.pytest_cache/
+*.db
